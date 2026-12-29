@@ -54,7 +54,7 @@ export function Stock({ items, requireStock, ar }: { items: Product[]; requireSt
   const { can } = usePermissions();
   const named = (en: string, arabic?: string) => (ar && arabic) || en;
   // The search and the filters are shared with the Products screen.
-  const { shown, search, filters } = useProductFilters(items, ar);
+  const { shown, search, filters } = useProductFilters(items, ar, undefined, true);
 
   return (
     <>

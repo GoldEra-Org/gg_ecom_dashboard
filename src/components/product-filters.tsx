@@ -22,13 +22,16 @@ const NONE = { category: "", type: "", maker: "", karat: "", weight: "" };
  * the values the products actually use. Status is kept here unless the screen owns it (Products
  * keeps it in the address, beside its cards) and passes it in as `status`.
  *
+ * `withStock` adds a seventh filter, "In stock / Out of stock", for the Stock screen only.
+ *
  * `shown` is `items` with everything applied; put `search` and `filters` where they belong.
  */
-export function useProductFilters(items: Product[], ar: boolean, status?: StatusFilter) {
+export function useProductFilters(items: Product[], ar: boolean, status?: StatusFilter, withStock = false) {
   const t = useT();
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState(NONE);
   const [ownStatus, setOwnStatus] = useState("");
+  const [stockValue, setStockValue] = useState("");
   const statusValue = status ? status.value : ownStatus;
   const setStatus = status ? status.onChange : setOwnStatus;
 
@@ -50,13 +53,15 @@ export function useProductFilters(items: Product[], ar: boolean, status?: Status
       (!picked.maker || String(item.manufacturerId) === picked.maker) &&
       (!picked.karat || String(item.karat) === picked.karat) &&
       (!picked.weight || String(item.weightGrams) === picked.weight) &&
-      (!statusValue || (statusValue === "active") === item.active),
+      (!statusValue || (statusValue === "active") === item.active) &&
+      (!stockValue || (stockValue === "in") === item.stock > 0),
   );
-  const filtering = Boolean(needle) || Object.values(picked).some(Boolean) || Boolean(statusValue);
+  const filtering = Boolean(needle) || Object.values(picked).some(Boolean) || Boolean(statusValue) || Boolean(stockValue);
   const clear = () => {
     setQuery("");
     setPicked(NONE);
     setStatus("");
+    setStockValue("");
   };
 
   const search: ReactNode = (
@@ -65,7 +70,7 @@ export function useProductFilters(items: Product[], ar: boolean, status?: Status
 
   const filters: ReactNode = (
     <>
-      <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div className={withStock ? "grid gap-3 sm:grid-cols-3 xl:grid-cols-7" : "grid gap-3 sm:grid-cols-3 xl:grid-cols-6"}>
         <SelectField label="Category" value={picked.category} onChange={pick("category")}>
           <option value="">All categories</option>
           {categories.map(([id, label]) => (
@@ -101,6 +106,13 @@ export function useProductFilters(items: Product[], ar: boolean, status?: Status
           <option value="active">Active</option>
           <option value="inactive">Inactive</option>
         </SelectField>
+        {withStock ? (
+          <SelectField label="Stock" value={stockValue} onChange={(event) => setStockValue(event.target.value)}>
+            <option value="">All stock</option>
+            <option value="in">In stock</option>
+            <option value="out">Out of stock</option>
+          </SelectField>
+        ) : null}
       </div>
       {filtering ? (
         <div className="flex items-center gap-3 text-sm text-muted-foreground">

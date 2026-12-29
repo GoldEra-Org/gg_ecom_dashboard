@@ -335,6 +335,8 @@ export const EXACT: Record<string, string> = {
   "All karats": "كل العيارات",
   "All weights": "كل الأوزان",
   "All statuses": "كل الحالات",
+  "All stock": "كل المخزون",
+  "In stock": "متوفر في المخزون",
   "Clear filters": "مسح التصفية",
   "Add": "إضافة",
   "Pieces": "القطع",
