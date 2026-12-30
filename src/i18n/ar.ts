@@ -767,6 +767,8 @@ export const EXACT: Record<string, string> = {
   "Delivery address": "عنوان التوصيل",
   Notes: "الملاحظات",
   "Total · EGP": "الإجمالي · ج.م",
+  "Gold 21K / g": "ذهب عيار 21 / جم",
+  "Silver / g": "فضة / جم",
   "Customer and delivery": "العميل والتوصيل",
   "Payment proof": "إثبات الدفع",
   "Paid by the screenshots": "المدفوع بحسب صور التحويل",

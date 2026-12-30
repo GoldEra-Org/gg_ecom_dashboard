@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/animate-ui/components/buttons/button";
+import { GramPrices } from "@/components/gram-prices";
 import { OrderAction } from "@/components/order-action";
 import { OrderStatusField } from "@/components/order-status";
 import { Intro, Note, Status } from "@/components/parts";
@@ -108,6 +109,7 @@ export default async function OrderPage(props: PageProps<"/orders/[id]">) {
           <div className="text-end">
             <span className="block text-xs font-medium tracking-wide text-muted-foreground uppercase"><T>Total · EGP</T></span>
             <b className="num text-2xl font-medium text-secondary-foreground">{formatEgp(order.quotedTotalPiastres)}</b>
+            <GramPrices order={order} />
           </div>
           {action ? (
             <OrderAction

@@ -142,6 +142,12 @@ export interface OrderRow {
   status: OrderStatus;
   /** The statuses staff may pick for this order, by fulfilment. Absent from an API without the status dropdown. */
   statusOptions?: string[];
+  /** The 21K gold price per gram the order was sold at; null with no gold line. Absent from an older API. */
+  goldPrice21Piastres?: number | null;
+  /** True when that 21K price was worked out from 24K or 18K lines, so it can be a few piastres off. */
+  goldPriceApprox?: boolean;
+  /** The silver price per gram the order was sold at; null with no silver line. */
+  silverPricePiastres?: number | null;
   refunded: boolean;
   createdAt: string;
 }

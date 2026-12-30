@@ -1,5 +1,6 @@
 import { T } from "@/components/t";
 import Link from "next/link";
+import { GramPrices } from "@/components/gram-prices";
 import { OrderAction } from "@/components/order-action";
 import { OrderStatusField } from "@/components/order-status";
 import { Pager } from "@/components/pager";
@@ -150,6 +151,7 @@ export default async function OrdersPage(props: PageProps<"/orders">) {
                           <T>Sub</T> {formatEgp(order.subtotalPiastres)} <T>· Ship</T> {formatEgp(order.shippingPiastres)}
                           <T>{VERIFIED.includes(order.status) ? ` · Verified ${formatEgp(order.quotedTotalPiastres)}` : ""}</T>
                         </Note>
+                        <GramPrices order={order} />
                         {order.discountPiastres ? (
                           <Note className="text-destructive">
                             <span className="num">−{formatEgp(order.discountPiastres)}</span> {order.discountName}
