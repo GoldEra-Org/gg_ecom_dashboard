@@ -113,6 +113,8 @@ export const EXACT: Record<string, string> = {
   "App page": "صفحة التطبيق",
   "Shipping policy": "سياسة الشحن",
   "Buyback policy": "سياسة إعادة الشراء",
+  "Privacy policy": "سياسة الخصوصية",
+  "Terms and conditions": "الشروط والأحكام",
   "Title": "العنوان",
   "Give the page a title in both languages": "اكتب عنوانًا للصفحة باللغتين",
   "Title (EN / AR)": "العنوان (EN / AR)",

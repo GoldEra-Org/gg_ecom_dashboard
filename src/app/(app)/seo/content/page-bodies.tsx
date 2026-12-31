@@ -22,6 +22,8 @@ const NAMES: Record<PageKey, string> = {
   app: "App page",
   "policies-shipping": "Shipping policy",
   "policies-buyback": "Buyback policy",
+  privacy: "Privacy policy",
+  terms: "Terms and conditions",
 };
 const LABELS = { title: "Title", bodyHtml: "Text" };
 

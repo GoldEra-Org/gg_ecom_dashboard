@@ -135,7 +135,7 @@ export interface HealthRow {
 }
 
 /** `GET|PUT /admin/pages/:key`: an editable page body. */
-export const PAGE_KEYS = ["about", "contact", "app", "policies-shipping", "policies-buyback"] as const;
+export const PAGE_KEYS = ["about", "contact", "app", "policies-shipping", "policies-buyback", "privacy", "terms"] as const;
 export type PageKey = (typeof PAGE_KEYS)[number];
 export interface PageBody {
   key: PageKey;
